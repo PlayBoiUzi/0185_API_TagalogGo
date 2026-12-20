@@ -28,6 +28,18 @@ export async function verifyFirebaseJwt(
     return;
   }
 
+  // Fallback pengembangan lokal saat Firebase Admin belum dikonfigurasi
+  if (
+    process.env.NODE_ENV === "development" &&
+    !process.env.FIREBASE_PROJECT_ID?.trim() &&
+    !process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim() &&
+    idToken.startsWith("local_session_")
+  ) {
+    req.authUser = { uid: idToken.replace("local_session_", "") || "local_user" };
+    next();
+    return;
+  }
+
   try {
     const decoded = await getFirebaseAuth().verifyIdToken(idToken);
     req.authUser = {

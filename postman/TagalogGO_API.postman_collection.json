@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "0185_API_TagalogGo - Backend Proxy",
+    "description": "Koleksi pengujian endpoint Backend Proxy TagalogGO (M Dzaky Rafi Al Aziz - 20240140185)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "firebaseIdToken",
+      "value": "PASTE_FIREBASE_ID_TOKEN_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "2. POST /translate (ID -> TL)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Selamat pagi, berapa harga tiket bus ke Manila?\",\n  \"source_lang\": \"id\",\n  \"target_lang\": \"tl\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/translate",
+          "host": ["{{baseUrl}}"],
+          "path": ["translate"]
+        }
+      }
+    },
+    {
+      "name": "3. POST /tts (ElevenLabs MP3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Magandang umaga po, maraming salamat!\",\n  \"lang\": \"tl\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tts",
+          "host": ["{{baseUrl}}"],
+          "path": ["tts"]
+        }
+      }
+    }
+  ]
+}
