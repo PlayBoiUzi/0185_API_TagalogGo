@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment & secrets (NEVER commit API keys or service accounts - SRS 5.3)
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+firebase-debug.log*
+*.log
+.DS_Store
