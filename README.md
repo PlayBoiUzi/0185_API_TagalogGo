@@ -10,10 +10,10 @@ Layanan **Backend Proxy** berbasis **Node.js 20+ & TypeScript** untuk aplikasi m
 
 ## 1. Peran Arsitektur & Keamanan (Sesuai SRS v0.4)
 
-Sesuai spesifikasi keamanan pada SRS Bab 2.1, Bab 4.4, dan Bab 5.3, kunci rahasia (`ANTHROPIC_API_KEY` dan `ELEVENLABS_API_KEY`) **dilarang tertanam di dalam kode klien maupun berkas APK Android**. Layanan proxy ini bertanggung jawab untuk:
+Sesuai spesifikasi keamanan pada SRS Bab 2.1, Bab 4.4, dan Bab 5.3, kunci rahasia (`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, dan `ELEVENLABS_API_KEY`) **dilarang tertanam di dalam kode klien maupun berkas APK Android**. Layanan proxy ini bertanggung jawab untuk:
 1. Memverifikasi tanda tangan dan masa berlaku **Firebase Authentication ID Token (`Bearer JWT`)** pada setiap permintaan klien.
 2. Menerapkan pembatasan kuota permintaan harian (*rate limiting*) per `uid` akun pengguna.
-3. Memisahkan teks masukan pengguna di dalam blok `<source_text>` guna mencegah *prompt injection* saat memanggil **Anthropic Claude Messages API**.
+3. Memisahkan teks masukan pengguna di dalam blok `<source_text>` guna mencegah *prompt injection* saat memanggil **Google Gemini API (`gemini-2.5-flash`)** sebagai mesin LLM utama (dengan dukungan sekunder Claude API & *fallback* neural).
 4. Mengalirkan (*streaming*) biner audio `audio/mpeg` (MP3 `44.1kHz 128kbps`) dari model multibahasa **ElevenLabs (`eleven_multilingual_v2`)**.
 
 ---
