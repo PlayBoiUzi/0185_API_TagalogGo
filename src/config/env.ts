@@ -14,7 +14,7 @@ export const env = {
   firebaseProjectId: process.env.FIREBASE_PROJECT_ID ?? "",
   firebaseServiceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON ?? "",
   geminiApiKey: process.env.GEMINI_API_KEY ?? "",
-  geminiModel: process.env.GEMINI_MODEL ?? "gemini-2.5-flash",
+  geminiModel: process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
   anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? "",
   anthropicModel: process.env.ANTHROPIC_MODEL ?? "claude-3-5-haiku-latest",
   elevenLabsApiKey: process.env.ELEVENLABS_API_KEY ?? "",

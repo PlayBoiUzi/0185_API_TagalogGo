@@ -3,6 +3,7 @@ import { ApiError } from "../utils/apiError";
 
 interface GeminiPart {
   text?: string;
+  thought?: boolean;
 }
 
 interface GeminiCandidate {
@@ -56,9 +57,11 @@ async function requestGeminiTranslation(
   targetLang: SupportedLang
 ): Promise<string> {
   const safeText = text.replace(/<\/source_text>/gi, "<\\/source_text>");
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    env.geminiModel.trim()
-  )}:generateContent`;
+  const apiKey = env.geminiApiKey.trim();
+  const modelName = encodeURIComponent(env.geminiModel.trim());
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(
+    apiKey
+  )}`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 18_000);
@@ -68,10 +71,9 @@ async function requestGeminiTranslation(
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "x-goog-api-key": env.geminiApiKey.trim(),
       },
       body: JSON.stringify({
-        system_instruction: {
+        systemInstruction: {
           parts: [{ text: buildSystemInstruction(sourceLang, targetLang) }],
         },
         contents: [
@@ -106,7 +108,8 @@ async function requestGeminiTranslation(
 
     const payload = (await response.json()) as GeminiGenerateContentResponse;
     const translated = payload.candidates?.[0]?.content?.parts
-      ?.map((p) => p.text?.trim() ?? "")
+      ?.filter((p) => !p.thought && typeof p.text === "string")
+      .map((p) => p.text!.trim())
       .filter((t) => t.length > 0)
       .join("\n")
       .trim();
