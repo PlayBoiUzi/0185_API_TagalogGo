@@ -1,6 +1,8 @@
-import express, { Request, Response, NextFunction } from "express";
+import express, { Request, Response } from "express";
 import cors from "cors";
 import "./types/express";
+import { apiRouter } from "./routes/apiRouter";
+import { globalErrorHandler } from "./utils/apiError";
 
 export const app = express();
 
@@ -16,18 +18,5 @@ app.get("/health", (_req: Request, res: Response) => {
   });
 });
 
-// Global fallback error handler
-app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
-  if (err instanceof SyntaxError && "body" in err) {
-    res.status(400).json({
-      error: "BAD_REQUEST",
-      message: "Format body JSON tidak valid.",
-    });
-    return;
-  }
-
-  res.status(500).json({
-    error: "INTERNAL_SERVER_ERROR",
-    message: "Terjadi kesalahan internal pada server proxy.",
-  });
-});
+app.use(apiRouter);
+app.use(globalErrorHandler);
