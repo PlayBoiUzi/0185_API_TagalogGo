@@ -1,6 +1,5 @@
 import express, { Request, Response } from "express";
 import cors from "cors";
-import "./types/express";
 import { apiRouter } from "./routes/apiRouter";
 import { globalErrorHandler } from "./utils/apiError";
 
